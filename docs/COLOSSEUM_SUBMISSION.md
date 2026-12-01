@@ -1,5 +1,10 @@
 # PledgeBond — Colosseum Frontier Hackathon Submission
 
+> **Status:** historical or opportunity-specific submission material. It may describe
+> prior product models, expired hackathon positioning, or supporting experiments. It is
+> not current product truth. Use [VISION.md](./VISION.md) for product direction and
+> [NEXT_STEPS.md](./NEXT_STEPS.md) for active execution priorities.
+
 > **Public Goods track** — Capital infrastructure for builders, powered by on-chain credit, AI agents, and community staking.
 
 ---

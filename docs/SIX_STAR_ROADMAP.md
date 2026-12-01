@@ -1,5 +1,11 @@
 # 6★ Winner Experience — Progress & Roadmap
 
+> **Status:** historical initiative record. The security and winner-experience work below
+> remains useful context, but the active operating roadmap is
+> [NEXT_STEPS.md](./NEXT_STEPS.md). Some terminology in this document reflects the
+> pre-pivot backer/credit model and should not be copied into current positioning without
+> checking [GLOSSARY.md](./GLOSSARY.md).
+
 > North star: hackathon winners treated as the hero user — a Brian Chesky-style, extraordinarily loved product.
 
 This document tracks the full initiative to elevate PledgeBond from a functional platform to a 6-star experience for hackathon winners, backers, and organizers. It is the source of truth for what's been done and what remains.

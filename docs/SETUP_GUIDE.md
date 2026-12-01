@@ -1,135 +1,151 @@
 # PledgeBond — Setup Guide
 
-Get started with the platform in minutes.
+Setup notes for local development, testnet usage, and operational configuration.
+For current execution priorities, read [NEXT_STEPS.md](./NEXT_STEPS.md).
 
-## Quick Start
+## Quick start
 
-1. **Visit** [pledgebond.com](https://pledgebond.com)
-2. **Connect** your wallet (MetaMask, Phantom, or Solflare)
-3. **Explore** projects on the **Explore** page
-4. **Back** projects on the **Back** page
+```bash
+pnpm install
+pnpm dev
+```
 
-## Firebase Setup
+The frontend runs at `http://localhost:3000`.
 
-The app uses Firebase for Auth, Firestore, and Cloud Storage. Vercel handles the frontend and API routes, but Firebase remains the backend data layer.
+Useful checks:
 
-### Should you rename the old project or create a new one?
+```bash
+pnpm blockchain:test
+pnpm --filter ./frontend test:run
+npx tsc -p frontend --noEmit
+```
 
-Firebase project IDs cannot be renamed — only the display name can change. Because the codebase already expects a project ID of `pledgebond` (`.firebaserc`, `frontend/src/config/publicConfig.js`, `.env.example`), the clean path is to create a new Firebase project with that ID. If `pledgebond` is already taken, pick `pledgebond-app` (or similar) and update those three files to match.
+## Product surfaces to know
+
+- `/payouts` — sponsor payout-campaign flow. This is the active strategic focus.
+- `/build` — builder dashboard and bridge-loan positions.
+- `/back` — capital-provider workspace.
+- `/leaderboard` — public credibility and payout-speed surface.
+- `/explore` — project discovery.
+
+The exact UX is still ahead of the strategy in some places: the product is a
+liquidity/payout rail, not a general-purpose backing platform.
+
+## Firebase setup
+
+The app uses Firebase for Auth, Firestore, and Cloud Storage. Vercel handles the
+frontend and API routes, but Firebase remains the backend data layer.
+
+### Project naming
+
+Firebase project IDs cannot be renamed — only the display name can change. The
+codebase expects a project ID of `pledgebond` in `.firebaserc`,
+`frontend/src/config/publicConfig.js`, and `.env.example`. If `pledgebond` is
+unavailable, pick another ID and update those files consistently.
 
 ### Recommended plan
 
-Use the **Blaze** (pay-as-you-go) plan, not Spark, because:
+Use the **Blaze** pay-as-you-go plan rather than Spark:
 
-- Cloud Storage for Firebase requires Blaze as of September 2024. On Spark, Storage requests return 402/403 errors.
-- Blaze still includes the same no-cost usage quotas; you only pay if you exceed them.
-- Spark Auth is limited to 3,000 Daily Active Users. Blaze gives you 50,000 Monthly Active Users before charges.
-- Firestore no-cost limits on Blaze are the same as Spark: 1 GiB stored, 50k reads/day, 20k writes/day, 20k deletes/day, 10 GiB egress/month.
-
-For an early-stage / hackathon-scale product, you will likely pay $0 on Blaze while removing the Spark restrictions.
+- Cloud Storage for Firebase requires Blaze as of September 2024.
+- Blaze still includes no-cost usage quotas; early-stage usage may remain at or near $0.
+- Blaze avoids the Spark Auth/Storage restrictions that affect this app.
 
 ### Create the project
 
-1. Go to the [Firebase Console](https://console.firebase.google.com/) and create a project named `PledgeBond` with project ID `pledgebond`.
-2. Enable **Authentication** (Email/Password and any social providers you want) and **Firestore Database**.
-3. Enable **Storage**; choose a default bucket in `us-central1`, `us-east1`, or `us-west1` for the best no-cost quota.
-4. Copy `.env.example` to `frontend/.env.local` and fill in the Firebase values from Project Settings.
-5. Deploy Firestore rules and indexes:
+1. Create a Firebase project named `PledgeBond` with project ID `pledgebond`.
+2. Enable **Authentication**, **Firestore Database**, and **Storage**.
+3. Copy `.env.example` to the appropriate local env file and fill in Firebase values.
+4. Deploy rules and indexes:
+
    ```bash
-   # If you have the Firebase CLI installed
-   firebase deploy --only firestore:rules
-   firebase deploy --only firestore:indexes
+   firebase deploy --only firestore:rules --project=pledgebond
+   firebase deploy --only firestore:indexes --project=pledgebond
    ```
-   If the CLI is not installed, install it with `npm install -g firebase-tools` or `pnpm add -g firebase-tools` and run `firebase login` first.
-6. Run `scripts/sync-secrets.sh` to push sensitive values to Vercel / GCP Secret Manager if used.
 
-### Migration from the old project
+5. If using the GCP/Vercel secret pipeline, run `./scripts/sync-secrets.sh`.
 
-- **Dev / preview environments:** create a fresh `pledgebond` project and re-seed with `scripts/`.
-- **Production:** export Firestore collections from the old project and import them into the new one, or keep the old project and only switch the app config if you cannot migrate data.
+## Payment-wallet setup for testnet agents
 
-## Setting Up Your Payment Wallet
+AI-agent calls are supporting infrastructure, not the core product. They may
+require USDC on Arc depending on the route and environment.
 
-To use AI agents (Scout, Underwriter, Verifier), you need a payment wallet with USDC on Arc.
+### Get Arc testnet USDC
 
-### Get USDC on Arc Testnet
+Use the faucet or testnet guidance available in the app. Do not use production
+keys or real funds for testnet development.
 
-1. Visit the [Arc Faucet](https://www.circle.com/en/USDC)
-2. Or use the in-app chat assistant for test-faucet guidance
+### Configure a payment wallet
 
-### Set Up Your Wallet
+1. Open the capital-provider workspace and locate the Economy/Agent payment controls.
+2. Set up the payment wallet.
+3. Deposit testnet USDC.
+4. Confirm the balance appears before running paid agent calls.
 
-1. Go to **Back → Economy**
-2. Click **"Set up payment wallet"**
-3. Follow the prompts to deposit USDC
-4. Verify your balance is showing
+### Demo/test mode
 
-### Test Mode (Optional)
+For local testing without real payment verification, demo mode must be explicitly
+enabled on the server. It should never be enabled in production.
 
-For testing without real payments, enable test mode in the Economy tab toggle.
-Test mode skips payment verification and marks responses as `test_mode`.
-Requires `ALLOW_DEMO_PAYMENTS=true` on the server (never enabled in production).
+## AI agents
 
-## Using AI Agents
+Agent pricing is defined in `frontend/src/lib/wallet/constants.ts`:
 
-### Scout Agent (0.01 USDC)
+| Agent/type | Current configured price |
+|---|---:|
+| Scout | 0.01 USDC |
+| Underwrite/analysis | 0.05 USDC |
+| Verify | 0.001 USDC |
+| Rebalance | 0.01 USDC |
+| Chat | 0.005 USDC |
 
-Finds the best projects across all ecosystems.
+The agent historically called **Underwriter** is an analysis service only. It
+does not mean the platform underwrites loans or absorbs losses.
 
-1. Go to **Back → Economy**
-2. Click **Run Scout**
-3. Review the top projects and scores
+Each agent response should expose:
 
-### Underwriter Agent (0.05 USDC)
+- `status` — `ok`, `fallback`, or `error`
+- `resultSource` — `live_ai`, `cached`, `rule_based`, `fallback`, or test mode
+- `nextAction` — suggested next step
+- `agentInfo.paymentStatus` — `verified`, `test_mode`, `degraded`, or `unverified`
 
-Analyzes a specific project in depth.
+## Environment variables
 
-1. Go to **Back → Discover**
-2. Find a project you like
-3. Click **Analyze** → **Run Underwriter**
-4. Review the health score and breakdown
+Use `.env.example` as the starting point. Important server-side variables include:
 
-### Verifier Agent (0.01 USDC)
+- Firebase client config (`NEXT_PUBLIC_FIREBASE_*`)
+- Circle configuration and keys
+- AI provider keys
+- Solana RPC configuration
+- MultiHopper server configuration when real onboarding exists
 
-Checks code quality and security.
-
-1. Open any project detail page
-2. Click **Verify** in the AI Agents section
-3. Review the verification report
-
-## Understanding Results
-
-Each agent returns:
-
-- **status**: `ok`, `fallback`, or `error`
-- **resultSource**: Where the result came from:
-  - `live_ai` — real AI analysis
-  - `cached` — previous result (faster)
-  - `rule_based` — scoring algorithm
-  - `fallback` — degraded output
-- **nextAction**: Suggested next step
-- **agentInfo**: Payment details and tx hash
-- **agentInfo.paymentStatus**: `verified`, `test_mode`, `degraded`, or `unverified`
+Never expose MultiHopper secrets or other server credentials through `NEXT_PUBLIC_` variables.
 
 ## Troubleshooting
 
-### "Payment Required" Error
+### Payment Required
 
-- **Deposit USDC** in your payment wallet on the Economy tab
-- Or enable **test mode** in the Economy tab toggle (requires server-side `ALLOW_DEMO_PAYMENTS=true`)
+- Confirm the payment wallet has testnet USDC.
+- Confirm the app is using the intended network/environment.
+- Use demo mode only when explicitly configured for local development.
 
-### "Project Not Found"
+### Firebase permission errors
 
-- The project may have been removed
-- Try searching on the **Explore** page
+- Confirm the correct project ID is being used.
+- Deploy the current Firestore rules and indexes.
+- Remember that server SDK access can bypass rules; client-side access cannot.
 
-### Wallet Connection Issues
+### Wallet connection issues
 
-- Clear browser cache
-- Try a different wallet extension
-- Make sure you're on the right network (Arc for mainnet)
+- Clear browser cache and retry.
+- Confirm the correct chain/network is selected.
+- Try a different wallet extension.
 
-## Need Help?
+## Need help?
 
-- Use the in-app chat assistant (free guide mode)
-- Open an issue on GitHub
+Use the in-app assistant for product guidance, or inspect the relevant docs first:
+
+- [NEXT_STEPS.md](./NEXT_STEPS.md) — execution priorities
+- [GLOSSARY.md](./GLOSSARY.md) — controlled vocabulary
+- [API.md](./API.md) — API routes
+- [MULTIHOPPER_PLAN.md](./MULTIHOPPER_PLAN.md) — payout-router integration plan

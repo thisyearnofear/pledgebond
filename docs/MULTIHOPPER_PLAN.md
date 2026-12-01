@@ -5,9 +5,17 @@
 > submit to Superteam Earn until the real integration is verified and the
 > production-volume gate is plausibly met.
 >
+> **Timing warning, checked 2026-12-01:** the public sources conflict. The
+> Superteam Earn listing is still open and shows winner announcement by
+> **January 25, 2027**, while the MultiHopper campaign page says the measurement
+> window ran **October 21 through November 30, 2026** and that exact UTC
+> boundaries / winner-announcement dates are being reconciled. Treat the challenge
+> timing as unresolved until MultiHopper confirms it in writing.
+>
 > **Listing:** [MultiHopper Build & Route Challenge — up to $50,000 + revenue
 > share](https://superteam.fun/earn/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1)
-> (Superteam Earn). Winner announcement scheduled for **December 28, 2026**.
+> (Superteam Earn). Campaign details:
+> [MultiHopper Build & Route](https://business.multihopper.com/build-and-route/).
 
 ## Why PledgeBond fits
 
@@ -54,8 +62,11 @@ challenge's volume gate happens to force exactly this discipline.
 - **Prize pool:** $5,000 guaranteed, growing with aggregated qualifying volume —
   +$1,000 per additional $400,000; $4M → $10,000; $8M → $20,000; $11M → $27,000;
   $20M aggregate across all entrants → the full $50,000.
-- **Allocation:** the top three eligible products split the funded pool in
-  proportion to their qualifying volume — a competition top-up, not a 1:1 match.
+- **Allocation — unresolved conflict:** the Earn listing says the top three
+  eligible products split the funded pool in proportion to their qualifying
+  volume, while the MultiHopper campaign page describes fixed 60% / 25% / 15%
+  shares for first, second, and third. Do not model expected prize money until
+  the organizer confirms which rule governs.
 - **Draft-terms caveat:** the listing notes the initial $5,000 award is
   conditional on $2M aggregate qualifying volume and that variable,
   volume-proportional award mechanics were still being confirmed with Earn.
@@ -292,5 +303,9 @@ confirming a credible path to $100,000 of genuine Solana mainnet payout volume.
 
 Strategically, the payout router is worth building even if we never qualify —
 a sponsor-paid cohort is the fastest way to accumulate the verified `paidAt`
-record that prices the credit market. The challenge simply sets the deadline
-(**December 28, 2026**) and pays for the integration work if volume materializes.
+record that prices the credit market. The challenge may still pay for the
+integration work if volume materializes, but the measurement-window and
+winner-date conflict must be resolved before treating it as a deadline-driven
+opportunity. If the October 21–November 30 window is final, the challenge is no
+longer the reason to build; sponsor demand would need to justify the integration
+on its own.

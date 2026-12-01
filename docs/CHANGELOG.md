@@ -1,5 +1,9 @@
 # Changelog
 
+> Historical implementation log. Entries before the 2026-10-02 liquidity-rail
+> pivot describe the retired backer/credit-line model unless explicitly noted.
+> Active execution priorities live in [NEXT_STEPS.md](./NEXT_STEPS.md).
+
 ## 2026-11-23 — Payout router: sponsor-side cohort payouts (MultiHopper plan, Phases 1–3)
 
 The sponsor-led path into the credibility record, per
@@ -104,6 +108,16 @@ collateral in the same transaction** that draws principal net of fee.
   updated v4 testnet fallbacks (deploy block 67010632).
 - `demo-loan.js`, `demo-default.js`, and `smoke.js` rewritten for the new
   lifecycle; smoke's `withdrawFees` check now uses a random stranger wallet.
+
+## 2026-10-06 — Removed all remaining pre-rail legacy (Bags, credit-era code, stake UI, Cloak)
+
+Commit `c340201` deleted the remaining surfaces from earlier product eras in one
+sweep. Notably, `SolanaBagsService.ts` and the Bags token launch/fee-claim flow
+referenced in the 2026-10-05 entry were removed entirely — **there is no
+"coming-soon" Bags rail**. Solana functionality is now limited to the
+`PayoutVerifierService` transfer scan plus explicit opportunity-specific payment
+experiments. If Bags-style token rails ever return, they will be a new design,
+not a revival of the deleted code.
 
 ## 2026-10-05 — Retired the legacy Solana credit-line program
 

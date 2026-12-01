@@ -1,6 +1,8 @@
 # Growth — Sharing
 
-How leaderboard sharing brings new builders in, and what guards it.
+How leaderboard sharing brings new builders in, and what guards it. Some internal
+leaderboard type labels still use legacy names such as `backer`; treat them as
+capital-provider/lender labels unless and until the UI taxonomy is migrated.
 
 ## Shareable surface (shipped)
 

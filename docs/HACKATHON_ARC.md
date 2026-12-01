@@ -1,5 +1,10 @@
 # PledgeBond × Agora Agents Hackathon Submission
 
+> **Status:** historical or opportunity-specific submission material. It may describe
+> prior product models, expired hackathon positioning, or supporting experiments. It is
+> not current product truth. Use [VISION.md](./VISION.md) for product direction and
+> [NEXT_STEPS.md](./NEXT_STEPS.md) for active execution priorities.
+
 ## Hackathon: Agora Agents (Canteen × Circle × Arc)
 ## Submission Deadline: May 25, 2026
 ## Track: Autonomous Agents with Circle Nanopayments on Arc

@@ -1,5 +1,10 @@
 # PledgeBond — GenLayer Agent Tank Submission (Future of Work)
 
+> **Status:** historical or opportunity-specific submission material. It may describe
+> prior product models, expired hackathon positioning, or supporting experiments. It is
+> not current product truth. Use [VISION.md](./VISION.md) for product direction and
+> [NEXT_STEPS.md](./NEXT_STEPS.md) for active execution priorities.
+
 > **Work verified by consensus, paid on outcome.** PledgeBond milestones are
 > judged by a GenLayer Intelligent Contract jury that reads real evidence and
 > reaches LLM consensus on-chain — no oracles, no trusted admin.

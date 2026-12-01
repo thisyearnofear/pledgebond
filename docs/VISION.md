@@ -13,7 +13,7 @@ We also run a market on the other side of the same fact: **will this winner actu
 **The delay is the problem, and the win is the proof.** A builder holding a confirmed hackathon win has an asset: a dated, publicly verifiable claim on money that already exists but hasn't moved. Today they either wait, or they bootstrap — which for most means burning runway on a second hackathon.
 
 - **Secret:** hackathon organizers pay slowly and inconsistently, and no lender will advance against a prize receivable. The builder has leverage — a real win — and almost no access to liquidity against it.
-- **Beachhead:** winners of hackathons we can verify, who have a backer list already. We don't need hosts' permission to start; we route the winnings they already earned.
+- **Beachhead:** winners of hackathons we can verify, plus organizers/sponsors with cohort payout obligations. We don't need every host's permission to start; we can verify and route winnings already earned.
 - **Wedge:** the confirmed win. Once one builder draws against a prize and gets repaid in hours, the next one is a reference, not a pitch.
 - **Moat:** the public record of **who actually pays winners, and how fast**. Every win we anchor and every repayment we witness is data nobody else collects. It becomes the pricing input for the market — which is the asset, not the interface.
 

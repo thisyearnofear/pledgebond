@@ -1,6 +1,6 @@
 # API Routes
 
-All routes are BFF (Backend-for-Frontend) wrappers under `frontend/src/pages/api/`. Business logic lives in `services/`.
+All routes are BFF (Backend-for-Frontend) wrappers under `frontend/src/pages/api/`. Business logic lives in `services/`. Terminology follows [GLOSSARY.md](./GLOSSARY.md); references to removed backing/credit mechanics appear only to document deleted or blocked legacy behavior.
 
 ## Agent (`/api/agent/*`)
 

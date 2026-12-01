@@ -1,7 +1,11 @@
 # Torque MCP Integration — Friction Log
 
+> **Status:** supporting/experimental integration notes. Event names and product
+> language below may predate the liquidity-rail pivot; treat this as integration
+> history, not current product positioning.
+
 ## Integration Overview
-PledgeBond integrates Torque to track builder shipping velocity and backer engagement across the platform. Events are fired on project submissions, milestone completions, project backing, and AI agent usage.
+PledgeBond integrated Torque to track builder shipping velocity, capital-provider activity, and AI-agent usage. Any remaining references to backing or milestones are legacy experiment language unless explicitly reintroduced in current product docs.
 
 ## Setup Experience
 

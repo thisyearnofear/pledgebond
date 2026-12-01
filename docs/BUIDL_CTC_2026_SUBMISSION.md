@@ -1,5 +1,10 @@
 # PledgeBond — BUIDL CTC 2026 Fall Submission
 
+> **Status:** historical or opportunity-specific submission material. It may describe
+> prior product models, expired hackathon positioning, or supporting experiments. It is
+> not current product truth. Use [VISION.md](./VISION.md) for product direction and
+> [NEXT_STEPS.md](./NEXT_STEPS.md) for active execution priorities.
+
 > Creditcoin × Credit Labs — capital infrastructure for builders, powered by on-chain credit, AI agents, and Attestcoin-verified cross-chain data.
 
 ---
