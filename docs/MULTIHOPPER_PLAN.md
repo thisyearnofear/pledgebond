@@ -95,6 +95,78 @@ challenge's volume gate happens to force exactly this discipline.
   traction metrics, qualifying-volume summary, and genuine customer/use-case
   evidence (sensitive customer evidence goes privately to the review team).
 
+## Confirmed integration facts (dev-docs.multihopper.com, verified 2026-12-01)
+
+Most Phase-0 onboarding unknowns are answered by the public developer docs:
+
+- **Onboarding is self-serve.** API keys come from the developer dashboards —
+  `mh_test_` at `devnet.multihopper.com/developer/dashboard`, `mh_live_` at
+  `multihopper.com/developer/dashboard`. No manual approval or partnership
+  negotiation is required to start.
+- **The integration identifier is the API key itself.** The 0.25% integrator
+  revenue share (50% of the 0.5% percent fee) is paid **atomically on-chain in
+  the route-creation transaction** to a registered rewards wallet — no claiming,
+  no invoicing. Caveat: the rewards wallet must already be rent-exempt funded
+  before the first transfer or `/prepare` fails.
+- **Multi-destination transfers pay up to 20 wallets per route** via
+  `destinations`, and — critically for PledgeBond — each destination gets a
+  recorded `payoutSignature` + `paidAt` exposed through `GET /transfers/:id`
+  and webhooks. Cohorts larger than 20 need multiple transfers.
+- **Webhooks are HMAC-signed** lifecycle events; `GET /usage` reports per-
+  integration fee/volume summaries — the machine-readable reconciliation we
+  need already exists.
+- **Transfer shape constraints:** hops are mandatory (3–10 per route, error
+  `MH_013`), arrival is minutes-scale (`arrivalSeconds` minimums per hop count),
+  and all POSTs require an `Idempotency-Key` header.
+- **Sender cost:** 0.5% percent fee + a per-hop SOL charge (zero under $50,
+  ramping to 0.002 SOL/hop above $500) + rent/tx costs. Multi-destination is
+  cheaper than one-route-per-recipient because cost is mostly per-hop.
+- **EVM support exists** (BNB Chain production + EVM testnets, same API key) —
+  but Arc is not a supported chain. Solana mainnet is the payout-routing target.
+- **TRM Labs screening is integrated** into the routing workflow (partnership
+  announced June 2026) — we use it, we do not replicate it.
+- **An MCP server exists** at `multihopper.com/api/mcp` — the agentic
+  integration path is documented for autonomous agents.
+
+Still unanswered (require the organizer):
+
+1. Is the measurement window final (Oct 21–Nov 30) or extended? The Earn
+   listing accepts submissions until **January 11, 2027** — after the stated
+   window closed — which is incoherent without an extension.
+2. Which prize-allocation rule governs (volume-proportional vs fixed 60/25/15)?
+3. Is integrator revenue share truly unconditional post-onboarding, or do
+   "agreed revenue-sharing terms" (listing language) modify the automatic split?
+
+## Product-fit analysis (honest)
+
+**The revenue share is permanent protocol economics, not a challenge prize.**
+The 0.25% integrator split is the standard pricing model — it pays on every
+transfer forever, whether or not the challenge exists. That, not the prize pool,
+is the durable reason to integrate.
+
+**The sponsor-cost problem is the real validation question.** A sponsor can pay
+winners manually for gas-only cost. Routing through MultiHopper costs them 0.5%
+plus per-hop SOL — on a $100k cohort that is $500+ in fees. The integration only
+makes business sense if some combination of these is worth more than the fee:
+
+- batching + operational time saved (one route vs N manual transfers),
+- TRM compliance screening sponsors could not otherwise run,
+- recipient-status transparency and reconciliation (PledgeBond's layer),
+- scheduled/timed delivery,
+- privacy of the sponsor's treasury linkage (MultiHopper's core pitch — a
+  genuine but secondary need for prize payouts),
+- or a pilot subsidy where PledgeBond rebates part of its own revenue share.
+
+If no sponsor will pay the 0.5%, the router has no independent business — and
+the challenge's "genuine use" rule means we cannot manufacture the volume
+ourselves. This question is answered by outreach, not code.
+
+**Privacy positioning is compatible but not the point.** MultiHopper markets
+private routing; PledgeBond markets public payout evidence. These do not
+conflict technically — destinations are ordinary on-chain transfers with
+recorded signatures, and sponsor identity comes from the campaign record, not
+chain analysis — but our messaging should never sell routing as privacy.
+
 ## Product slice
 
 **PledgeBond Payout Router**
@@ -180,13 +252,17 @@ real business purpose.
 
 ### Phase 0 — volume and onboarding validation
 
-- Contact MultiHopper through the builder community and request API access,
-  production onboarding requirements, and a registered integration identifier.
-- Confirm the measurement window, qualification rules, and which route types are
-  counted.
-- Confirm whether Multi-Send, custom routing, and percentage-fee collection are
-  available for this product shape.
-- Identify one sponsor/use-case with a credible path to $100,000+.
+- ~~Request API access / integration identifier~~ — **done, self-serve:**
+  keys come from the developer dashboards and the API key is the identifier
+  (see "Confirmed integration facts").
+- Create devnet keys, register/fund the rewards wallet, and run one end-to-end
+  devnet multi-destination transfer through `MultiHopperService` to validate
+  the adapter against the real API shape.
+- Ask MultiHopper the three open questions (measurement window, prize
+  allocation, revenue-share terms) via the builder chat / contact form —
+  primarily to decide whether any challenge submission is worth the effort.
+- Identify one sponsor/use-case with a credible path to $100,000+ — this is
+  the real gate, and it is independent of the challenge.
 - Freeze a small, non-speculative recipient set for the first campaign.
 
 ### Phase 1 — payout campaign model

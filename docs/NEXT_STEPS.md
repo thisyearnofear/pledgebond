@@ -29,7 +29,7 @@ The immediate question is not whether the full vision is compelling. It is:
 | `LiquidityRail` + `HackathonRegistry` | Deployed on Arc testnet | v4 builder-consent lifecycle exists; contract tests and demo scripts cover the lifecycle | mainnet readiness, multisig/admin posture, legal/regulatory read, audit |
 | Bridge-loan UX | Built for testnet/demo | lenders can propose terms; builders can accept offers and draw against anchored wins | first controlled pilot with a real winner/lender |
 | Payout campaign model/API/UI | Built | `/payouts` campaign CRUD, approval state machine, route status, recipient projection, notifications | production-hardening based on a real sponsor workflow |
-| MultiHopper adapter | Mock-only | `MultiHopperService` is a single server-side boundary with deterministic mock routes | real production onboarding, API fields, auth, route types, fees, compliance |
+| MultiHopper adapter | Mock-only | `MultiHopperService` is a single server-side boundary with deterministic mock routes; onboarding is confirmed self-serve (dev dashboard keys, API key = integration identifier, atomic on-chain 50/50 fee split — see MULTIHOPPER_PLAN "Confirmed integration facts") | real adapter implementation against the documented API + a devnet end-to-end validation run |
 | Volume ledger / reconciliation report | Not built | challenge evidence requirements are documented but no machine-readable export exists | schema + export for principal, fees, route IDs, signatures, recipients, exclusions, business purpose |
 | Payout verification | Partially built | Circle, EVM, and Solana transfer verification paths exist | consistent evidence model across claim verification, transfer verification, and routed settlement |
 | Winner verification + leaderboard | Built | verified claims can surface publicly after trust gates | data quality depends on real verified payout volume |
@@ -136,9 +136,13 @@ A first campaign counts as real only if it has:
 
 ## Immediate checklist
 
-- [ ] Send MultiHopper the production-onboarding question set.
-- [ ] Build the initial sponsor lead list.
-- [ ] Send the first batch of sponsor outreach.
+- [x] Research MultiHopper production onboarding — done 2026-12-01: self-serve keys, atomic revenue share, multi-destination shape all documented in MULTIHOPPER_PLAN.md.
+- [x] Build the initial sponsor lead list — done: [SPONSOR_LEADS.md](./SPONSOR_LEADS.md).
+- [x] Draft outreach messages — done: [OUTREACH_DRAFTS.md](./OUTREACH_DRAFTS.md), awaiting founder identity + approval to send.
+- [ ] Send the MultiHopper rules-clarification message (builder chat first).
+- [ ] Send Colosseum outreach — timing-sensitive, World's Fair winners are in the payout window now.
+- [ ] Send Encode Club outreach — Solana Hackathon 2026 payouts in flight now.
+- [ ] Create devnet MultiHopper keys and validate the real API shape end-to-end through `MultiHopperService`.
 - [ ] Draft the first-campaign operator runbook.
 - [ ] Define the volume-ledger schema, leaving adapter-specific fields provisional.
 - [ ] Decide challenge go/no-go from evidence, not hope.

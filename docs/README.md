@@ -19,6 +19,7 @@ payment record becomes the credibility data the market prices.
 | [VISION.md](./VISION.md) | Product thesis, wedge, two-pool separation, credibility model, non-goals |
 | [SPONSOR_OUTREACH.md](./SPONSOR_OUTREACH.md) | Sponsor validation pitch, qualification rubric, discovery questions, outreach copy |
 | [SPONSOR_LEADS.md](./SPONSOR_LEADS.md) | Initial unqualified sponsor lead list with public signals and unknowns |
+| [OUTREACH_DRAFTS.md](./OUTREACH_DRAFTS.md) | Ready-to-send outreach messages per lead; requires founder identity + approval before sending |
 | [MULTIHOPPER_PLAN.md](./MULTIHOPPER_PLAN.md) | MultiHopper opportunity, constraints, build phases, evidence checklist |
 | [MONETIZATION_STRATEGY.md](./MONETIZATION_STRATEGY.md) | Fee model, revenue guardrails, open economic questions |
 | [GLOSSARY.md](./GLOSSARY.md) | Controlled vocabulary for product and infrastructure terms |

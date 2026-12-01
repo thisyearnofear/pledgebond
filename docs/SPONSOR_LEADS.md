@@ -21,16 +21,95 @@ Implication: PledgeBond should not pitch “we can pay winners” as a generic c
 4. public `paidAt` credibility records,
 5. downstream bridge liquidity against verified unpaid prizes.
 
-## Tier 1 — highest-priority leads
+## Tier 1 — highest-priority leads (enriched 2026-12-01)
 
-| Lead | Segment | Why it fits | Known public signal | Key unknown | Next action |
-|---|---|---|---|---|---|
-| Colosseum | hackathon organizer/accelerator | Large cohorts, meaningful prize pools, winner announcements weeks after submissions, accelerator funding follows | Hackathons run twice yearly; winners earn non-dilutive prizes; World’s Fair listed $840k prizes + accelerator funding. [Site](https://colosseum.com/hackathon) / [World’s Fair](https://colosseum.com/worldsfair) | who operationally pays winners, timing, chain/asset, whether they need help | highest-priority design-partner outreach |
-| Superteam Earn sponsors | bounty/project sponsor marketplace | Many sponsors already pay external contributors; payouts happen in USDC/SOL and winner payment processes vary by sponsor | Earn docs describe sponsor payouts and winner payment forms/wallets. [FAQ](https://docs.superteam.fun/the-superteam-handbook/community/faqs/superteam-earn-faq) / [Sponsor page](https://superteam.fun/earn/sponsor/) | whether Earn itself or individual sponsors own payout pain | map active high-value sponsors; contact sponsor operators, not just Superteam |
-| ETHGlobal ecosystem sponsors | hackathon organizer + sponsor network | Recurring events with many ecosystem-sponsored prize tracks; sponsor payouts may be fragmented | ETHGlobal events list prize pools around $175k and sponsors such as ENS, World, Arc, Hedera, Uniswap Foundation. [Example](https://ethglobal.com/events/mumbai) | which sponsors self-manage payout vs ETHGlobal | contact sponsor ecosystem teams directly after recent events |
-| Encode Club | hackathon/bootcamp/accelerator operator | Runs Solana hackathons/bootcamps/accelerators; recent Solana hackathon ended in November and accelerator cohort starts December | [Programs](https://www.encodeclub.com/programmes) show active and past Solana programs | cash prize vs non-cash accelerator mix; whether payout operations are painful | ask about post-hackathon winner operations and sponsor payouts |
-| Solana Foundation / Solana hackathon infrastructure | ecosystem sponsor + hackathon platform | Directly aligned with Solana payout routing; already thinks in terms of sponsor-funded bounties and winner payment | [hackathons.solana.com](https://hackathons.solana.com/how-it-works) says sponsors fund bounties and winners get paid | how much is already solved by their escrow flow | treat as partner/competitive intelligence conversation, not a naive sales pitch |
-| MultiHopper builder community | channel/partner | MultiHopper may know payout/routing use cases looking for products | Build & Route materials explicitly suggest payroll, creator payouts, launch distribution, treasury workflows | whether introductions are allowed/useful | ask onboarding contact for customer archetypes and referral path |
+### 1. Colosseum — top priority, payout window open NOW
+
+- **Why:** World's Fair hackathon ($840k prizes + $2.5M seed funding) submissions
+  closed Oct 12, 2026; per Colosseum's annual calendar, winners are chosen end of
+  November — **winners are entering the payout window right now**. Accelerator
+  ($250k/team) payments follow Jan–Mar. Next hackathon ("Frontier") Apr–May 2027.
+- **Contacts:** cofounders Matty Taylor (started Solana's hackathon program in
+  2020 — he knows this pain personally), Clay Robbins, Nate Levine; **Aryn
+  Savini White, Operations Lead** — likely the person who operationally pays
+  winners. Team is ~7 people. [colosseum.com/about](https://colosseum.com/about)
+- **Warm path:** PledgeBond itself is a Colosseum participant — use the existing
+  relationship/arena profile, not cold outreach.
+- **Key unknowns:** who pays winners (Colosseum vs track sponsors), chain/asset,
+  current process, whether winner payment timing is a pain they feel or just
+  one winners feel.
+
+### 2. Superteam Earn sponsors — closest to real bounty payout pain
+
+- **Payment mechanics confirmed:** Superteam/Solana-sponsored listings → a lead
+  sends winners a payment form, KYC required, payment within 7 days of the form.
+  **External sponsors** pay the winner's Earn-linked wallet directly, on whatever
+  timeline each sponsor sets; some demand invoices/KYC. The [Terms of Use](https://superteam.fun/earn/terms-of-use.pdf)
+  explicitly disclaim all payment liability — Earn is a platform, not a payer.
+- **Structural insight:** sponsors can optionally escrow funds on-chain for
+  proof-of-funds, or settle entirely off-platform. Payment is fragmented,
+  manual, and unverified — exactly the thesis. But Earn charges **zero
+  commission**, so a 0.5% routing fee must be justified purely on operations.
+- **The customer is the sponsor teams** (Jupiter-scale ecosystem teams paying
+  $300k+ through the platform), not Earn itself — though Earn is a channel and
+  potential partner.
+- **Key unknowns:** which active sponsors have the largest recurring payout
+  volume; whether winner complaints about payment speed exist publicly.
+
+### 3. Encode Club — unique: runs BOTH Solana and Arc programs
+
+- **Why critical:** Encode is the lead partner for Solana bootcamps/hackathons/
+  accelerators **and** for Arc programs (Arc DeFi Hackathon, Arc 101 Bootcamp,
+  Programmable Money Accelerator). PledgeBond's contracts live on Arc — Encode
+  is the one operator straddling both chains in our story.
+- **Timing:** Solana Hackathon 2026 ended Nov 19, 2026 — winners in the payout
+  window NOW. Encode x Solana Accelerator Winter Cohort starts Dec 7, 2026.
+- **Contacts:** info@encode.club; Katerina Cabolis (Head of Bizops) per LinkedIn;
+  partnerships page explicitly invites sponsor/hackathon conversations. London
+  HQ, ~28 employees.
+- **Key unknowns:** cash-prize vs accelerator-equity mix; whether Encode pays
+  winners or the sponsor (Solana Foundation/Circle) does.
+
+### 4. ETHGlobal partner ecosystem — fragmented sponsor payouts at scale
+
+- **Model confirmed:** hackers select up to 3 partner prizes; **each partner
+  evaluates and pays its own winners** — payout responsibility is fragmented
+  across dozens of ecosystem partners per event. ETHGlobal itself is a channel;
+  the partners are the customers.
+- **Events:** Agentic Markets async hackathon Dec 3–10, 2026 (live this week);
+  Cannes Apr 2027; New York Jun 2027; Tokyo Aug 2027; Lisbon Oct 2027. Prize
+  pools ~$175k/event across partners.
+- **Contacts:** hello@ethglobal.com + event Discords.
+- **Key unknowns:** which recurring partners (ENS, World, Arc, Hedera, Uniswap
+  Foundation) self-manage prize payouts vs pay through any central process.
+
+### 5. Circle / Arc ecosystem — strategic alignment, grants need payout rails
+
+- **Why:** [Circle Developer Grants](https://www.circle.com/grant) relaunched
+  May 2026 — **milestone-based USDC funding** for Arc builders, with "agentic
+  economic activity" as a stated priority. Milestone-based grants ARE scheduled
+  multi-recipient payouts — the exact product shape. PledgeBond is already
+  Arc-native.
+- **Contacts:** Corey Cooper (Sr Manager, DevRel + Ecosystem Marketing), Anthony
+  Kelani (Director, Ecosystem Growth), Blessing Adesiji (DevRel EMEA) — all
+  public via Arc community events. Application path: Circle Grants portal.
+- **Dual angle:** (a) customer — Circle/ecosystem programs routing grant and
+  hackathon payouts; (b) beneficiary — PledgeBond itself is a credible grants
+  applicant, which funds the work.
+- **Key unknowns:** whether grant disbursement is centralized inside Circle or
+  painful enough to outsource; mainnet timing for Arc.
+
+### 6. Solana Foundation / hackathons.solana.com — partner or competitive intel
+
+- Already uses onchain escrow for sponsor bounties — treat as a
+  partner/intelligence conversation, not a naive sales pitch.
+
+### 7. MultiHopper itself — channel, not just infrastructure
+
+- MultiHopper's build ideas literally list payroll, creator/marketplace payouts,
+  and launch distribution as target use cases; the team (enigma@multihopper.com,
+  builder chat, X @multihopper) can confirm which archetypes already ask them
+  for cohort payouts — a referral path.
 
 ## Tier 2 — fresh or recurring hackathon organizers
 
