@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-800.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; }
+      #root { position:absolute; inset:0; overflow:hidden; background:#04060a; font-family:"JetBrains Mono",monospace; }
+      .gridbg { position:absolute; inset:0;
+        background-image: linear-gradient(rgba(74,222,128,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,.05) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 80%); }
+      #win { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); width:1240px;
+        background:#070b12; border:1px solid #1d3a2a; border-radius:14px; overflow:hidden;
+        box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(74,222,128,.08), 0 0 80px rgba(74,222,128,.06); }
+      #winbar { height:52px; display:flex; align-items:center; gap:10px; padding:0 20px; background:#0a1018; border-bottom:1px solid #16241c; }
+      #winbar .d { width:13px; height:13px; border-radius:99px; }
+      #winbar .t { margin-left:14px; font-size:21px; color:#5d7263; letter-spacing:.08em; }
+      #winbody { padding:30px 40px 36px; font-size:27px; line-height:2.0; min-height:560px; }
+      .ln { opacity:0; white-space:nowrap; }
+      .p { color:#4ade80; }
+      .ok { color:#7ee2a8; }
+      .dim2 { color:#54705c; }
+      .warn { color:#fbbf24; }
+      .err { color:#ff6b6b; }
+      .cmd { color:#eafff0; }
+      #countbox { position:absolute; right:110px; bottom:120px; text-align:right; opacity:0; }
+      #countbox .big { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:120px; color:#4ade80; line-height:1; }
+      #countbox .sm { font-size:26px; color:#7d9a86; letter-spacing:.2em; margin-top:10px; }
+      #countbox .cnt { position:absolute; inset:0; }
+    </style>
+  </head>
+  <body>
+      <div id="root" data-composition-id="s4-agent" data-duration="25" data-fps="30">
+        <div class="gridbg"></div>
+        <div id="win">
+          <div id="winbar">
+            <span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span>
+            <span class="t">agent — solana devnet</span>
+          </div>
+          <div id="winbody">
+            <div class="ln" id="l1"><span class="p">$</span> <span class="cmd">session fund --amount 0.50</span></div>
+            <div class="ln" id="l2"><span class="ok">✓ deposit confirmed</span> <span class="dim2">tx 4j1AU7Bg3vTofu7…</span></div>
+            <div class="ln" id="l3"><span class="dim2">session active · budget $0.5250 · expires 7d · revocable</span></div>
+            <div class="ln" id="l4" style="margin-top:14px"><span class="p">$</span> <span class="cmd">call scout --deep</span></div>
+            <div class="ln" id="l5"><span class="ok">→ 200</span> <span class="dim2">−$0.01 · calls 001 · 0 signatures</span></div>
+            <div class="ln" id="l6"><span class="p">$</span> <span class="cmd">call verify --payout</span></div>
+            <div class="ln" id="l7"><span class="ok">→ 200</span> <span class="dim2">−$0.01 · calls 002 · 0 signatures</span></div>
+            <div class="ln" id="l8"><span class="p">$</span> <span class="cmd">call scout --ecosystem solana</span></div>
+            <div class="ln" id="l9"><span class="ok">→ 200</span> <span class="dim2">−$0.01 · calls 003 · 0 signatures</span></div>
+            <div class="ln" id="l10"><span class="p">$</span> <span class="cmd">call underwrite --win</span></div>
+            <div class="ln" id="l11"><span class="ok">→ 200</span> <span class="dim2">−$0.01 · calls 004 · 0 signatures</span></div>
+            <div class="ln" id="l12"><span class="p">$</span> <span class="cmd">call verify --attest</span></div>
+            <div class="ln" id="l13"><span class="ok">→ 200</span> <span class="dim2">−$0.01 · calls 005 · 0 signatures</span></div>
+            <div class="ln" id="l14" style="margin-top:14px"><span class="p">$</span> <span class="cmd">revoke</span></div>
+            <div class="ln" id="l15"><span class="err">→ session revoked · next call fails closed</span> <span class="dim2">402 · bounded autonomy</span></div>
+          </div>
+        </div>
+        <div id="countbox">
+          <div class="big" id="cbig">005</div>
+          <div class="sm">CALLS · ZERO SIGNATURES</div>
+        </div>
+        <script>
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#win", { opacity: 0, y: 50, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .7, ease: "power3.out" }, 0.3);
+          const show = (id, t) => tl.to(id, { opacity: 1, duration: .01 }, t);
+          show("#l1",0.9); show("#l2",2.0); show("#l3",2.7);
+          show("#l4",4.0); show("#l5",4.7); show("#l6",5.6); show("#l7",6.2);
+          show("#l8",7.0); show("#l9",7.6); show("#l10",8.4); show("#l11",9.0);
+          show("#l12",9.8); show("#l13",10.4);
+          // the ledger races while the agent keeps calling — zero signatures
+          const setN = (t,v) => tl.call(() => { document.getElementById("cbig").textContent = String(v).padStart(3,"0"); }, null, t);
+          setN(10.8,12); setN(11.6,19); setN(12.4,24); setN(13.2,28); setN(14.0,30);
+          // rapid-fire burst — the calls accelerate
+          show("#l14",16.5); show("#l15",17.4);
+          tl.fromTo("#countbox", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .6, ease: "power3.out" }, 4.5);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["s4-agent"] = tl;
+        </script>
+      </div>
+  </body>
+</html>

@@ -194,3 +194,9 @@ EFFICIENCY_REPORT.md
 
 # Qoder CLI session state (scheduled tasks, caches)
 .qoder/
+
+# HyperFrames video project media assets — generated VO/music beds stay local
+# (project structure is committed; media is not, matching the aeroloop pattern)
+video-hf/assets/*.wav
+video-hf/assets/vo/
+video-hf/assets/vo2/

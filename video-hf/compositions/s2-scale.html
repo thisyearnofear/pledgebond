@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; }
+      #root { position:absolute; inset:0; overflow:hidden; background:#04060a; font-family:"JetBrains Mono",monospace; }
+      .gridbg { position:absolute; inset:0;
+        background-image: linear-gradient(rgba(74,222,128,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,.05) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse at 50% 42%, black 20%, transparent 80%); }
+      .stat { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:1200px; text-align:center; opacity:0; }
+      .stat .num { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:190px; letter-spacing:-.04em; color:#eaf6ee; line-height:1; }
+      .stat .num b { color:#4ade80; }
+      .stat .lbl { margin-top:26px; font-size:30px; letter-spacing:.28em; color:#7d9a86; text-transform:uppercase; }
+      #pivot { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); opacity:0; text-align:center; }
+      #pivot .w { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:120px; letter-spacing:-.03em; color:#4ade80; }
+      #pivot .w2 { font-family:"JetBrains Mono",monospace; font-size:34px; color:#9fb8a4; letter-spacing:.2em; margin-top:22px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="s2-scale" data-duration="17" data-fps="30">
+      <div class="gridbg"></div>
+      <div class="stat" id="st1">
+        <div class="num"><b>$</b>1M<b>+</b></div>
+        <div class="lbl">top hackathon prize pools</div>
+      </div>
+      <div class="stat" id="st2">
+        <div class="num"><span id="daycount">0</span><span style="font-size:.55em;color:#7d9a86">&nbsp;days</span></div>
+        <div class="lbl">winners wait for payout</div>
+      </div>
+      <div id="pivot">
+        <div class="w">AGENTS THAT EARN</div>
+        <div class="w2">a new kind of worker just clocked in</div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        const dc = document.getElementById("daycount");
+        // count 0 -> 90 over ~1.7s in 18 deterministic steps
+        for (let i = 1; i <= 18; i++) {
+          const v = Math.round((90 * i) / 18);
+          tl.call(() => { dc.textContent = v; }, null, 6.9 + i * 0.09);
+        }
+        tl.fromTo("#st1 .num", { opacity: 0, scale: 1.5, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .7, ease: "power4.out" }, 0.7);
+        tl.fromTo("#st1 .lbl", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .5 }, 1.3);
+        tl.fromTo("#st1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .01 }, 0.6);
+        tl.to("#st1", { opacity: 0, y: -50, duration: .6, ease: "power2.in" }, 5.4);
+        tl.fromTo("#st2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" }, 6.2);
+        tl.to("#st2", { opacity: 0, y: -50, duration: .6, ease: "power2.in" }, 11.0);
+        tl.fromTo("#pivot", { opacity: 0, scale: .92, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .8, ease: "power3.out" }, 11.8);
+        tl.to("#pivot .w", { opacity: .85, duration: 1.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 13.2);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["s2-scale"] = tl;
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-800.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; }
+      #root { position:absolute; inset:0; overflow:hidden; background:#04060a; font-family:"JetBrains Mono",monospace; }
+      .rail { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; }
+      .rail .name { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:170px; letter-spacing:-.03em; color:#eaf6ee; }
+      .rail .name b { color:#4ade80; }
+      .rail .desc { margin-top:22px; font-size:30px; color:#7d9a86; letter-spacing:.3em; text-transform:uppercase; }
+      .rail .num { position:absolute; top:18%; font-size:26px; color:#3d5a48; letter-spacing:.4em; }
+      #all { position:absolute; inset:0; display:flex; align-direction:row; align-items:center; justify-content:center; gap:90px; opacity:0; }
+      #all .r { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:76px; color:#9fb8a4; letter-spacing:-.02em; }
+      #all .r b { color:#4ade80; }
+      #all .sep { color:#2c4234; font-size:60px; }
+    </style>
+  </head>
+  <body>
+      <div id="root" data-composition-id="s6-rails" data-duration="13" data-fps="30">
+        <div class="rail" id="r1">
+          <div class="num">01 / EXACT</div>
+          <div class="name"><b>x</b>402</div>
+          <div class="desc">pay per call · settle per request</div>
+        </div>
+        <div class="rail" id="r2">
+          <div class="num">02 / HTTP-NATIVE</div>
+          <div class="name"><b>M</b>PP</div>
+          <div class="desc">payment as authentication</div>
+        </div>
+        <div class="rail" id="r3">
+          <div class="num">03 / DELEGATED</div>
+          <div class="name">SESS<b>IONS</b></div>
+          <div class="desc">capped · expiring · revocable</div>
+        </div>
+        <div id="all">
+          <span class="r"><b>x</b>402</span><span class="sep">·</span>
+          <span class="r"><b>M</b>PP</span><span class="sep">·</span>
+          <span class="r">SESS<b>IONS</b></span>
+        </div>
+        <script>
+          const tl = gsap.timeline({ paused: true });
+          const beat = (sel, t) => {
+            tl.fromTo(sel, { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .45, ease: "power4.out" }, t);
+            tl.to(sel, { opacity: 0, scale: .94, filter: "blur(6px)", duration: .3, ease: "power2.in" }, t + 3.5);
+          };
+          beat("#r1", 0.5); beat("#r2", 4.1); beat("#r3", 7.7);
+          tl.fromTo("#all", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" }, 11.4);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["s6-rails"] = tl;
+        </script>
+      </div>
+  </body>
+</html>

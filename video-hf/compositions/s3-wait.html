@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-800.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; }
+      #root { position:absolute; inset:0; overflow:hidden; background:#04060a; font-family:"JetBrains Mono",monospace; }
+      .dim { position:absolute; inset:0; background: radial-gradient(ellipse at center, rgba(251,191,36,.05), transparent 65%); }
+      #daywrap { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); text-align:center; }
+      #daylbl { font-size:34px; letter-spacing:.55em; color:#8a7440; margin-bottom:14px; }
+      #daynum { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:300px; color:#fbbf24; letter-spacing:-.02em; line-height:1;
+        text-shadow: 0 0 80px rgba(251,191,36,.25); }
+      #barwrap { position:absolute; left:50%; top:66%; transform:translateX(-50%); width:900px; }
+      #bartrack { height:6px; background:#1a2030; border-radius:3px; overflow:hidden; }
+      #barfill { height:100%; width:100%; background:linear-gradient(90deg,#b45309,#fbbf24); transform-origin:left center; transform:scaleX(0); border-radius:3px; }
+      #barcap { margin-top:16px; font-size:24px; color:#6b5a33; letter-spacing:.2em; display:flex; justify-content:space-between; }
+      #cursor { display:inline-block; width:14px; height:26px; background:#fbbf24; vertical-align:-4px; }
+    </style>
+  </head>
+  <body>
+      <div id="root" data-composition-id="s3-wait" data-duration="13" data-fps="30">
+        <div class="dim"></div>
+        <div id="daywrap">
+          <div id="daylbl">PAYOUT&nbsp;PENDING</div>
+          <div id="daynum">DAY&nbsp;000</div>
+        </div>
+        <div id="barwrap">
+          <div id="bartrack"><div id="barfill"></div></div>
+          <div id="barcap"><span>organizer wires the prize</span><span id="cursor"></span></div>
+        </div>
+        <script>
+          const tl = gsap.timeline({ paused: true });
+          const dayEl = document.getElementById("daynum");
+          const setDay = (t, d) => tl.call(() => { dayEl.textContent = "DAY " + String(d).padStart(3, "0"); }, null, t);
+          tl.fromTo("#daywrap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .8, ease: "power3.out" }, 0.3);
+          setDay(0.8, 4); setDay(3.6, 19); setDay(6.8, 47); setDay(10.0, 71);
+          // the bar barely moves — that IS the point
+          tl.fromTo("#barfill", { scaleX: 0 }, { scaleX: 0.09, duration: 12, ease: "none" }, 0.6);
+          tl.fromTo("#barwrap", { opacity: 0 }, { opacity: 1, duration: .8 }, 0.9);
+          tl.to("#cursor", { opacity: 0, duration: .5, repeat: 7, yoyo: true, ease: "steps(1)" }, 1.2);
+          // hard emotional beat at the end: desaturate slightly
+          tl.to("#root", { filter: "saturate(.55) brightness(.85)", duration: 1.4, ease: "power2.inOut" }, 11.2);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["s3-wait"] = tl;
+        </script>
+      </div>
+  </body>
+</html>

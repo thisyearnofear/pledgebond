@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      #root { position:absolute; inset:0; overflow:hidden; background:#02040a; }
+      #frame { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+      #vidwrap { position:relative; width:1500px; height:844px; }
+      #flowvid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:14px;
+        border:1px solid #22304f; box-shadow:0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(74,222,128,.10); }
+      #hudzone { position:absolute; left:0; right:0; bottom:0; height:0; }
+      #cap { position:absolute; left:50%; bottom:64px; transform:translateX(-50%);
+        font-family:"JetBrains Mono",monospace; font-size:26px; color:#cfe8d8; background:rgba(4,8,5,.82);
+        border:1px solid #1d3a2a; padding:12px 26px; border-radius:10px; letter-spacing:.04em; opacity:0; }
+      #cap b { color:#4ade80; font-weight:600; }
+      @font-face { font-family:"JetBrains Mono"; src:url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight:400; }
+      @font-face { font-family:"JetBrains Mono"; src:url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); font-weight:600; }
+    </style>
+  </head>
+  <body>
+      <div id="root" data-composition-id="s5-footage" data-duration="20" data-fps="30">
+        <div id="frame">
+          <div id="vidwrap">
+            <video id="flowvid" class="clip" src="assets/agents-flow.mp4" muted playsinline
+              data-start="0" data-duration="20" data-media-start="42" data-playback-rate="1.2" data-track-index="3"></video>
+            <div id="cap">the agent API — <b>live on devnet</b> · every call settles on-chain</div>
+          </div>
+        </div>
+        <div id="rec" style="position:absolute; left:64px; top:56px; display:flex; align-items:center; gap:12px; font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#fff; letter-spacing:.14em; opacity:0">
+          <span style="width:16px; height:16px; border-radius:50%; background:#ff3b3b; box-shadow:0 0 14px rgba(255,59,59,.8)"></span>REC&nbsp;·&nbsp;DEVNET
+        </div>
+        <div id="telem" style="position:absolute; left:64px; top:96px; font-family:'JetBrains Mono',monospace; font-size:25px; line-height:2.0; color:#7ee2a8; opacity:0">
+          <div>rail&nbsp;&nbsp;&nbsp;&nbsp;: session</div>
+          <div>budget&nbsp;&nbsp;: $0.42 remaining</div>
+          <div>calls&nbsp;&nbsp;&nbsp;: 12 settled</div>
+          <div>settle&nbsp;&nbsp;: solana-devnet ✓</div>
+        </div>
+        <script>
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#vidwrap", { scale: .965, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.1, ease: "power3.out" }, 0.2);
+          tl.fromTo("#rec", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: .6, ease: "power3.out" }, 1.0);
+          tl.fromTo("#telem", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: .7, ease: "power3.out" }, 1.6);
+          tl.to("#cap", { opacity: 1, duration: .6 }, 2.2);
+          tl.to("#cap", { opacity: 0, duration: .5 }, 8.5);
+          tl.to("#vidwrap", { scale: 1.03, duration: 19, ease: "none" }, 0.4);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["s5-footage"] = tl;
+        </script>
+      </div>
+  </body>
+</html>

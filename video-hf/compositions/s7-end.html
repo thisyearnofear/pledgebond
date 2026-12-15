@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; }
+      #root { position:absolute; inset:0; overflow:hidden; background:#04060a; font-family:"JetBrains Mono",monospace; }
+      .gridbg { position:absolute; inset:0;
+        background-image: linear-gradient(rgba(74,222,128,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,.05) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 80%); }
+      #lockup { position:absolute; left:50%; top:34%; transform:translate(-50%,-50%); text-align:center; }
+      #word { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:150px; letter-spacing:-.03em; color:#eaf6ee; }
+      #word b { color:#4ade80; }
+      #tag { margin-top:26px; font-size:36px; color:#9fb8a4; letter-spacing:.06em; }
+      #tag em { color:#4ade80; font-style:normal; }
+      #meta { position:absolute; left:50%; bottom:130px; transform:translateX(-50%); text-align:center; }
+      #meta .row1 { font-size:27px; color:#7d9a86; letter-spacing:.25em; }
+      #meta .row2 { margin-top:18px; font-size:24px; color:#5d7a68; letter-spacing:.1em; }
+      #meta .row2 a { color:#9fb8a4; text-decoration:none; }
+      #txs { position:absolute; left:50%; bottom:56px; transform:translateX(-50%); font-size:20px; color:#4d6a58; letter-spacing:.06em; white-space:nowrap; }
+      #txs span { margin:0 18px; }
+      #ring { position:absolute; left:50%; top:34%; width:640px; height:640px; transform:translate(-50%,-50%);
+        border:1px solid rgba(74,222,128,.5); border-radius:50%; opacity:0; }
+    </style>
+  </head>
+  <body>
+      <div id="root" data-composition-id="s7-end" data-duration="13" data-fps="30">
+        <div class="gridbg"></div>
+        <div id="ring"></div>
+        <div id="lockup">
+          <div id="word">PLEDGE<b>BOND</b></div>
+          <div id="tag">agents that <em>earn</em>. payments you can <em>verify</em>.</div>
+        </div>
+        <div id="meta">
+          <div class="row1">ENCODE CLUB × MLH · SOLANA HACKATHON 2026</div>
+          <div class="row2"><a>github.com/thisyearnofear/pledgebond</a> &nbsp;·&nbsp; <a>/agents</a> &nbsp;·&nbsp; solana devnet</div>
+        </div>
+        <div id="txs"><span>tx 4j1AU7Bg3…</span><span>tx 5JANdnu5…</span><span>tx 2nWu4HkN…</span></div>
+        <script>
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#word", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .6, ease: "power4.out" }, 0.4);
+          tl.fromTo("#ring", { opacity: .8, scale: .3 }, { opacity: 0, scale: 1.6, duration: 1.1, ease: "power2.out" }, 0.5);
+          tl.fromTo("#tag", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, ease: "power3.out" }, 1.4);
+          tl.fromTo("#meta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .8, ease: "power3.out" }, 3.0);
+          tl.fromTo("#txs", { opacity: 0 }, { opacity: 1, duration: .8 }, 4.2);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["s7-end"] = tl;
+        </script>
+      </div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{"version":3,"term":{"cols":80,"rows":24},"timestamp":1794084061,"idle_time_limit":2.0,"command":"/tmp/demo-capture.sh","env":{"SHELL":"/bin/zsh"}}
+[0.653, "o", "\u001b[3J\u001b[H\u001b[2J"]
+[0.002, "o", "=== PLEDGEBOND AGENT API — SOLANA DEVNET ===\r\n"]
+[0.000, "o", "endpoint: http://localhost:3000/api/agent/scout\r\n"]
+[0.000, "o", "\r\n"]
+[0.000, "o", "--- 1. unpaid request -> 402 challenge ---\r\n"]
+[4.029, "o", "HTTP/1.1 401 Unauthorized\r\r\n"]
+[0.004, "o", "\r\n"]
+[0.000, "o", "--- 2. x402 per-call payment (SPL transfer, facilitator-sponsored) ---\r\n"]
+[4.608, "o", "status: 402\r\n    \"network\": \"solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1\",\r\nstatus: 200\r\nPAYMENT-RESPONSE: {\"success\":true,\"transaction\":\"2ukRFpG2DQNCjC3Kv9NR2EqETzkegfFSgVypr3Kwm1gfo5wg2w9D4tAXjwDvsm58gWqeaK9QruSZQdU646yG7kQX\",\"network\":\"solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1\",\"payer\":\"C7sgFLc7mMDuBa9LwWigRAqxb79b5eGDNrYVozaQmP4G\"}\r\n  \"status\": \"ok\",\r\n    \"txHash\": \"2ukRFpG2DQNCjC3Kv9NR2EqETzkegfFSgVypr3Kwm1gfo5wg2w9D4tAXjwDvsm58gWqeaK9QruSZQdU646yG7kQX\",\r\n    \"network\": \"solana-devnet\",\r\n    \"paymentStatus\": \"settled\"\r\n"]
+[0.007, "x", "0"]

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-600.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-800.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; }
+      #root { position:absolute; inset:0; overflow:hidden; background:#04060a; font-family:"JetBrains Mono",monospace; }
+      .gridbg { position:absolute; inset:0;
+        background-image: linear-gradient(rgba(74,222,128,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,.045) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse at 50% 45%, black 25%, transparent 80%); }
+      .scan { position:absolute; inset:0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px); }
+      #term { position:absolute; left:50%; top:36%; transform:translate(-50%,-50%); width:1180px; }
+      .tline { font-size:34px; line-height:1.9; color:#9fb8a4; white-space:nowrap; }
+      .tline .prompt { color:#4ade80; }
+      .tline .cmd { color:#e6f4ea; }
+      .caret { display:inline-block; width:20px; height:36px; background:#4ade80; vertical-align:-6px; margin-left:6px; }
+      #big402 { position:absolute; left:50%; top:60%; transform:translate(-50%,-50%);
+        font-family:"JetBrains Mono",monospace; font-weight:800; font-size:340px; color:#ff4d4d;
+        text-shadow: 0 0 60px rgba(255,77,77,.45), 0 0 140px rgba(255,77,77,.2); letter-spacing:-.02em; }
+      #pmt { position:absolute; left:50%; top:80%; transform:translateX(-50%);
+        font-size:40px; letter-spacing:.5em; color:#ffb3b3; font-weight:600; }
+      #sub { position:absolute; left:50%; top:89%; transform:translateX(-50%);
+        font-size:24px; color:#5d7263; letter-spacing:.12em; }
+      .ch { display:inline-block; opacity:0; }
+    </style>
+  </head>
+  <body>
+      <div id="root" data-composition-id="s1-open" data-duration="13" data-fps="30">
+        <div class="gridbg"></div>
+        <div class="scan"></div>
+        <div id="term">
+          <div class="tline"><span class="prompt">$</span> <span id="cmdline"></span><span class="caret" id="caret1"></span></div>
+          <div class="tline" id="out1" style="opacity:0">→ resolving agent identity … ok</div>
+          <div class="tline" id="out2" style="opacity:0">→ requesting resource: /api/agent/scout</div>
+        </div>
+        <div id="big402" style="opacity:0">402</div>
+        <div id="pmt" style="opacity:0">PAYMENT&nbsp;REQUIRED</div>
+        <div id="sub" style="opacity:0">the wall is real — and it has a price</div>
+        <script>
+          const cmd = "scout --deep --ecosystem solana";
+          const cmdEl = document.getElementById("cmdline");
+          cmdEl.innerHTML = [...cmd].map(c => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#caret1", { opacity: 1 }, { opacity: 0, duration: .5, repeat: 5, yoyo: true, ease: "steps(1)" }, 0.3);
+          tl.to(".ch", { opacity: 1, duration: .02, stagger: .055, ease: "none" }, 0.8);
+          tl.to("#caret1", { opacity: 0, duration: .01 }, 4.0);
+          tl.to("#out1", { opacity: 1, duration: .3 }, 4.4);
+          tl.to("#out2", { opacity: 1, duration: .3 }, 5.0);
+          tl.fromTo("#big402", { opacity: 0, scale: 1.6, xPercent: -50, yPercent: -50, filter: "blur(18px)" }, { opacity: 1, scale: 1, xPercent: -50, yPercent: -50, filter: "blur(0px)", duration: .55, ease: "power4.out" }, 6.2);
+          // glitch flicker on the 402
+          tl.to("#big402", { opacity: .15, duration: .05 }, 6.9)
+            .to("#big402", { opacity: 1, duration: .05 }, 6.98)
+            .to("#big402", { opacity: .3, duration: .04 }, 7.12)
+            .to("#big402", { opacity: 1, duration: .08 }, 7.2);
+          tl.to("#pmt", { opacity: 1, duration: .4 }, 7.6);
+          tl.to("#sub", { opacity: 1, duration: .6 }, 9.2);
+          tl.to(["#term","#big402","#pmt","#sub"], { opacity: .25, duration: .8, ease: "power2.in" }, 12.0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["s1-open"] = tl;
+        </script>
+      </div>
+  </body>
+</html>
