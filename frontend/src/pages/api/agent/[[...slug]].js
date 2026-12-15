@@ -1,4 +1,4 @@
-import { withNanopayment } from "@/lib/nanopayment";
+import { withAgentPayment } from "@/lib/agentPayment";
 import { getAisaFetch, AISA_BASE_URL, isAisaConfigured } from "@/server/aisaClient";
 import { getCachedResult, setCachedResult } from "@/lib/agentCache";
 import { agentIdentityResponse, getAgentIdentity } from "@/lib/agentIdentity";
@@ -221,7 +221,7 @@ async function handleChat(req, res) {
       resultSource,
       nextAction: "Use one of the AI agent actions on the Back page when you're ready to analyze a project.",
       reply,
-      agentInfo: { name: "pledgebond-scout.sol", humanName: "Platform Assistant", cost, txHash: req.nanopayment?.txHash, network: "arc", paymentStatus: req.nanopayment?.testMode ? "test_mode" : (req.nanopayment?.verificationStatus || "unverified"), ...(aiPayment && { aiPayment }) },
+      agentInfo: { name: "pledgebond-scout.sol", humanName: "Platform Assistant", cost, txHash: req.nanopayment?.txHash, network: req.nanopayment?.network || "arc", paymentStatus: req.nanopayment?.testMode ? "test_mode" : (req.nanopayment?.verificationStatus || "unverified"), ...(aiPayment && { aiPayment }) },
     });
   } catch (error) {
     console.error("Chat agent error:", error);
@@ -276,8 +276,9 @@ async function handleUnderwrite(req, res) {
     };
     return underwriteHandler(req, res);
   }
-  const { withAgentAuth } = await import("@/lib/agentAuth");
-  return withAgentAuth(withNanopayment(underwriteHandler, 0.05))(req, res);
+  // Public pay-per-call surface: the x402/MPP/session payment layer is the
+  // auth. A secret API key would make the advertised public API unusable.
+  return withAgentPayment(underwriteHandler, 0.05, { description: "PledgeBond Underwriter agent — project health score" })(req, res);
 }
 
 async function underwriteHandler(req, res) {
@@ -332,7 +333,7 @@ async function underwriteHandler(req, res) {
       } catch (aisaErr) { console.error("AIsa enrichment error:", aisaErr.message); }
     }
 
-    const result = { ...agentIdentityResponse('underwrite'), success: true, status: "ok", resultSource, nextAction: "Review the health score — a bridge loan still requires a declared win before it can be funded.", agentInfo: { name: identity.domain, humanName: identity.displayName, feePaid: req.nanopayment.amount, txHash: req.nanopayment.txHash, network: "arc", paymentStatus: req.nanopayment.testMode ? "test_mode" : (req.nanopayment.verificationStatus || "unverified"), aisaPayment }, project: { id: project.id, name: project.name }, healthScore: total, breakdown, recommendation, aiAnalysis, attestcoin, timestamp: new Date().toISOString() };
+    const result = { ...agentIdentityResponse('underwrite'), success: true, status: "ok", resultSource, nextAction: "Review the health score — a bridge loan still requires a declared win before it can be funded.", agentInfo: { name: identity.domain, humanName: identity.displayName, feePaid: req.nanopayment.amount, txHash: req.nanopayment.txHash, network: req.nanopayment?.network || "arc", paymentStatus: req.nanopayment.testMode ? "test_mode" : (req.nanopayment.verificationStatus || "unverified"), aisaPayment }, project: { id: project.id, name: project.name }, healthScore: total, breakdown, recommendation, aiAnalysis, attestcoin, timestamp: new Date().toISOString() };
 
     try {
       await db.collection("agent_runs").doc(`underwrite_${Date.now()}`).set({
@@ -363,8 +364,7 @@ async function underwriteHandler(req, res) {
 }
 
 async function handleVerify(req, res) {
-  const { withAgentAuth } = await import("@/lib/agentAuth");
-  return withAgentAuth(withNanopayment(verifyHandler, 0.01))(req, res);
+  return withAgentPayment(verifyHandler, 0.01, { description: "PledgeBond Verifier agent — milestone PR verification" })(req, res);
 }
 
 async function verifyHandler(req, res) {
@@ -440,8 +440,7 @@ async function verifyHandler(req, res) {
 }
 
 async function handleScout(req, res) {
-  const { withAgentAuth } = await import("@/lib/agentAuth");
-  return withAgentAuth(withNanopayment(scoutHandler, 0.01))(req, res);
+  return withAgentPayment(scoutHandler, 0.01, { description: "PledgeBond Scout agent — ecosystem opportunity scan" })(req, res);
 }
 
 async function scoutHandler(req, res) {
@@ -537,7 +536,7 @@ async function scoutHandler(req, res) {
       reasoningTrace = candidates.slice(0, 3).map((p) => ({ project: p.name, trace: `Scored ${p.score}/100. GitHub velocity: ${p.breakdown?.velocity || '?'}%, completeness: ${p.breakdown?.completeness || '?'}%, community: ${p.breakdown?.community || '?'}%. Flagged as ${p.recommendation?.label || 'watch'} — ${p.recommendation?.note || 'fund only against a declared win'}.` }));
     }
 
-    const result = { ...agentIdentityResponse('scout'), success: true, status: "ok", resultSource, nextAction: "Review the flagged candidates and run deeper analysis on the best ones — funding still requires a declared on-chain win.", agentInfo: { name: identity.domain, humanName: identity.displayName, feePaid: req.nanopayment?.amount || 0, txHash: req.nanopayment?.txHash, network: "arc", paymentStatus: req.nanopayment?.testMode ? "test_mode" : (req.nanopayment?.verificationStatus || "unverified"), ...(aisaPayment && { aisaPayment }) }, runId, summary: { evaluated: scored.length, recommended: candidates.length }, reasoningTrace, ecosystemAnalysis, projects: scored };
+    const result = { ...agentIdentityResponse('scout'), success: true, status: "ok", resultSource, nextAction: "Review the flagged candidates and run deeper analysis on the best ones — funding still requires a declared on-chain win.", agentInfo: { name: identity.domain, humanName: identity.displayName, feePaid: req.nanopayment?.amount || 0, txHash: req.nanopayment?.txHash, network: req.nanopayment?.network || "arc", paymentStatus: req.nanopayment?.testMode ? "test_mode" : (req.nanopayment?.verificationStatus || "unverified"), ...(aisaPayment && { aisaPayment }) }, runId, summary: { evaluated: scored.length, recommended: candidates.length }, reasoningTrace, ecosystemAnalysis, projects: scored };
 
     if (req.method === "GET") await setCachedResult("scout", { ecosystem: req.query.ecosystem || "all" }, result);
     return res.status(200).json(result);

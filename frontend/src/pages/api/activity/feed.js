@@ -56,6 +56,8 @@ function mapActivityType(type) {
     case "payout_processed":
     case "fund":
       return "fund";
+    case "agent_payment":
+      return "verify";
     case "follow":
     case "unfollow":
       return "follow";

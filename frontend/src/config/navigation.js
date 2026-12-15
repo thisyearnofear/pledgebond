@@ -20,6 +20,7 @@ export const PRIMARY_NAV = [
   { id: "how", label: "How it works", href: "/?tour=1" },
   { id: "build", label: "Build", href: "/build", auth: true, builderOnly: true },
   { id: "back", label: "Back", href: "/back" },
+  { id: "api", label: "Agent API", href: "/agents" },
 ];
 
 export const AGENTS_TAB = "agents";

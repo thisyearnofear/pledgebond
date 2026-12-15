@@ -65,6 +65,10 @@ export default function AgentsTab() {
               <Link href="/build?tab=wins" className="text-teal-600 dark:text-teal-400 underline">
                 Open your winner desk
               </Link>
+              {" · "}
+              <Link href="/agents" className="text-teal-600 dark:text-teal-400 underline">
+                Call them via the Agent API — paid per call on Solana
+              </Link>
               .
             </p>
           </div>

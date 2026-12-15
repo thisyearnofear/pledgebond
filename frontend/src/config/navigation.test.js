@@ -9,14 +9,15 @@ import {
 } from "@/config/navigation";
 
 describe("PRIMARY_NAV", () => {
-  it("exposes five top-level items", () => {
-    expect(PRIMARY_NAV).toHaveLength(5);
+  it("exposes six top-level items", () => {
+    expect(PRIMARY_NAV).toHaveLength(6);
     expect(PRIMARY_NAV.map((item) => item.id)).toEqual([
       "explore",
       "leaderboard",
       "how",
       "build",
       "back",
+      "api",
     ]);
   });
 });
@@ -27,7 +28,7 @@ describe("filterNavItems", () => {
       currentUser: { uid: "u1" },
       userRole: "backer",
     });
-    expect(items.map((i) => i.id)).toEqual(["explore", "leaderboard", "how", "back"]);
+    expect(items.map((i) => i.id)).toEqual(["explore", "leaderboard", "how", "back", "api"]);
   });
 
   it("hides build for guests", () => {
@@ -35,7 +36,7 @@ describe("filterNavItems", () => {
       currentUser: null,
       userRole: null,
     });
-    expect(items.map((i) => i.id)).toEqual(["explore", "leaderboard", "how", "back"]);
+    expect(items.map((i) => i.id)).toEqual(["explore", "leaderboard", "how", "back", "api"]);
   });
 
   it("shows build for authenticated builders", () => {
@@ -43,7 +44,7 @@ describe("filterNavItems", () => {
       currentUser: { uid: "u1" },
       userRole: "builder",
     });
-    expect(items.map((i) => i.id)).toEqual(["explore", "leaderboard", "how", "build", "back"]);
+    expect(items.map((i) => i.id)).toEqual(["explore", "leaderboard", "how", "build", "back", "api"]);
   });
 });
 

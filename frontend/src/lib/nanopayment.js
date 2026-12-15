@@ -15,6 +15,7 @@
 import crypto from 'crypto';
 import rateLimit from '@/utils/rateLimit';
 import { ARC_CHAIN_ID, ARC_NETWORK, ARC_RPC_URL, USDC_ADDRESSES } from '@/config/tokens';
+import { buildSolanaPaymentOffer } from '@/lib/x402/solanaX402';
 
 const PRICE_PER_REQUEST = 0.05;
 const CURRENCY = "USDC";
@@ -107,7 +108,30 @@ async function verifyAuthorizationNonce(authorizer, nonce) {
   }
 }
 
-export async function withNanopayment(handler, requiredAmount = PRICE_PER_REQUEST, options = {}) {
+/**
+ * Advertise the Solana x402 rail inside an Arc 402 response: sets the
+ * standard PAYMENT-REQUIRED header and returns the decoded PaymentRequired
+ * object so callers can embed it in the JSON body. No-op when the Solana
+ * rail is not configured.
+ */
+async function attachSolanaOffer(req, res, amountUSDC) {
+  try {
+    const pathname = (() => {
+      try { return new URL(req.url, "http://localhost").pathname; } catch { return req.url || "/"; }
+    })();
+    const offer = await buildSolanaPaymentOffer(pathname, amountUSDC);
+    if (!offer) return null;
+    for (const [key, value] of Object.entries(offer.headers || {})) {
+      if (key.toLowerCase() !== "content-type") res.setHeader(key, value);
+    }
+    return offer.paymentRequired;
+  } catch (err) {
+    console.warn("[nanopayment] solana x402 offer failed:", err?.message);
+    return null;
+  }
+}
+
+export function withNanopayment(handler, requiredAmount = PRICE_PER_REQUEST, options = {}) {
   return async (req, res) => {
     // Rate limiting
     try {
@@ -129,6 +153,8 @@ export async function withNanopayment(handler, requiredAmount = PRICE_PER_REQUES
       // anyway, letting any caller skip the toll. Free calls now go through
       // the explicit sponsorship budget instead (see lib/agentSponsorship),
       // which is metered and capped.
+      const solanaOffer = await attachSolanaOffer(req, res, requiredAmount);
+      const solanaX402Field = solanaOffer ? { solanaX402: solanaOffer } : {};
       if (options.serverSponsored && process.env.AGENT_PRIVATE_KEY) {
         return res.status(402).json({
           error: "Payment Required",
@@ -142,6 +168,7 @@ export async function withNanopayment(handler, requiredAmount = PRICE_PER_REQUES
           network: ARC_NETWORK_LABEL,
           chainId: ARC_CHAIN_ID,
           priceUSD: requiredAmount,
+          ...solanaX402Field,
           status: "payment_required",
         });
       }
@@ -158,6 +185,7 @@ export async function withNanopayment(handler, requiredAmount = PRICE_PER_REQUES
         network: ARC_NETWORK_LABEL,
         chainId: ARC_CHAIN_ID,
         priceUSD: requiredAmount,
+        ...solanaX402Field,
         status: "payment_required",
       });
     }

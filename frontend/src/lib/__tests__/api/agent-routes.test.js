@@ -24,9 +24,9 @@ vi.mock('@/lib/firebase/serverOnly', () => ({
   },
 }));
 
-// Mock nanopayment middleware
-vi.mock('@/lib/nanopayment', () => ({
-  withNanopayment: vi.fn((handler, amount) => (req, res) => {
+// Mock payment middleware (dual-rail wrapper delegates to the same shape)
+vi.mock('@/lib/agentPayment', () => ({
+  withAgentPayment: vi.fn((handler, amount) => (req, res) => {
     req.nanopayment = { amount: 0.05, demo: false, txHash: '0xtest', verificationStatus: 'verified' };
     return handler(req, res);
   }),

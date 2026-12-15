@@ -29,6 +29,8 @@ const nextConfig = {
       { source: '/feedback', destination: '/', permanent: true },
       { source: '/design', destination: '/', permanent: true },
       { source: '/about', destination: '/', permanent: true },
+      // Agent payments page was renamed from /x402 to /agents
+      { source: '/x402', destination: '/agents', permanent: true },
     ];
   },
   async rewrites() {
