@@ -59,7 +59,19 @@ const SPONSOR_DRIVEN_TARGETS = new Set([
   "cancelled",
 ]);
 
-export const PAYOUT_ASSETS = ["USDC", "SOL"];
+export const PAYOUT_ASSETS = ["USDC", "SOL", "ADA"];
+
+/** Cardano mainnet/preprod bech32 address (enterprise or base). */
+const CARDANO_ADDRESS_RE = /^addr(_test)?1[0-9a-z]{50,115}$/;
+
+/**
+ * The payout rail an asset routes through: ADA campaigns reconcile against
+ * ProofRail escrow vaults on Cardano; USDC/SOL stay on MultiHopper.
+ * @param {string} asset
+ */
+export function routeProviderForAsset(asset) {
+  return asset === "ADA" ? "proofrail" : "multihopper";
+}
 
 /**
  * @param {string} from
@@ -129,7 +141,11 @@ export function validateCampaignInput(body) {
       return { ok: false, error: `recipients[${i}] must be an object` };
     }
     const wallet = typeof r.wallet === "string" ? r.wallet.trim() : "";
-    if (wallet.length < 32 || wallet.length > 64) {
+    if (asset === "ADA") {
+      if (!CARDANO_ADDRESS_RE.test(wallet)) {
+        return { ok: false, error: `recipients[${i}].wallet is not a valid Cardano address` };
+      }
+    } else if (wallet.length < 32 || wallet.length > 64) {
       return { ok: false, error: `recipients[${i}].wallet is not a valid address` };
     }
     const amount = Number(r.amount);

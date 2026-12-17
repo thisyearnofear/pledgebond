@@ -21,6 +21,12 @@ import {
   getRouteStatus,
   isConfigured,
 } from "../../../../services/MultiHopperService";
+import {
+  createProofRailRoute,
+  getProofRailRouteStatus,
+  isProofRailConfigured,
+} from "../../../../services/ProofRailRouteService";
+import { routeProviderForAsset } from "../../../../lib/payoutCampaigns";
 
 async function handler(req, res) {
   const { id } = req.query;
@@ -59,20 +65,33 @@ async function handleCreateRoute(req, res, ref, campaignId, campaign) {
       error: `Campaign must be approved before routing (current: ${campaign.status})`,
     });
   }
-  if (!isConfigured()) {
+  const onProofRail = routeProviderForAsset(campaign.asset) === "proofrail";
+  if (!onProofRail && !isConfigured()) {
     return res.status(503).json({
       error: "Payout routing is not configured — MultiHopper onboarding incomplete",
+    });
+  }
+  if (onProofRail && !isProofRailConfigured()) {
+    return res.status(503).json({
+      error: "Payout routing is not configured — ProofRail script address invalid",
     });
   }
 
   let route;
   try {
-    route = await createRoute({
-      campaignId,
-      asset: campaign.asset,
-      recipients: campaign.recipients,
-      businessPurpose: campaign.businessPurpose || campaign.title,
-    });
+    route = onProofRail
+      ? await createProofRailRoute({
+          campaignId,
+          asset: campaign.asset,
+          recipients: campaign.recipients,
+          businessPurpose: campaign.businessPurpose || campaign.title,
+        })
+      : await createRoute({
+          campaignId,
+          asset: campaign.asset,
+          recipients: campaign.recipients,
+          businessPurpose: campaign.businessPurpose || campaign.title,
+        });
   } catch (err) {
     // Fail closed: record the exception so the sponsor sees it, never pretend
     // the route exists.
@@ -133,7 +152,10 @@ async function handleReconcile(res, ref, campaignId, campaign) {
 
   let result;
   try {
-    result = await getRouteStatus(campaign.route, campaign.recipients || []);
+    result =
+      campaign.route.provider === "proofrail"
+        ? await getProofRailRouteStatus(campaign.route, campaign.recipients || [])
+        : await getRouteStatus(campaign.route, campaign.recipients || []);
   } catch (err) {
     return res.status(502).json({ error: "Route status check failed", detail: err.message });
   }
