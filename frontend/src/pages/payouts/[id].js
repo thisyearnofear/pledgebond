@@ -37,6 +37,13 @@ const TRANSFER_STYLE = {
   failed: "text-red-600 dark:text-red-400",
 };
 
+/** Cardanoscan link for real Cardano tx hashes on ADA campaigns. */
+function explorerTxUrl(asset, signature) {
+  return asset === "ADA" && /^[0-9a-f]{64}$/i.test(signature || "")
+    ? `https://preprod.cardanoscan.io/transaction/${signature}`
+    : null;
+}
+
 export default function PayoutCampaignDetailPage() {
   const router = useRouter();
   const { id, wallet } = router.query;
@@ -127,7 +134,19 @@ export default function PayoutCampaignDetailPage() {
                 </div>
                 {recipientData.transfer?.signature && (
                   <p className="mt-3 break-all font-mono text-xs text-text-tertiary">
-                    tx: {recipientData.transfer.signature}
+                    tx:{" "}
+                    {explorerTxUrl(recipientData.asset, recipientData.transfer.signature) ? (
+                      <a
+                        href={explorerTxUrl(recipientData.asset, recipientData.transfer.signature)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-indigo-700 hover:underline dark:text-indigo-300"
+                      >
+                        {recipientData.transfer.signature}
+                      </a>
+                    ) : (
+                      recipientData.transfer.signature
+                    )}
                   </p>
                 )}
               </>
@@ -212,6 +231,21 @@ export default function PayoutCampaignDetailPage() {
                   {campaign.route.provider} · {campaign.route.routeType} · {campaign.route.status}
                   {campaign.route.mock && " · mock"}
                 </p>
+                {campaign.route.provider === "proofrail" && (
+                  <div className="mt-2 text-xs text-text-tertiary">
+                    <p className="break-all font-mono">script: {campaign.route.scriptAddress}</p>
+                    {campaign.route.consoleUrl && (
+                      <a
+                        href={campaign.route.consoleUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-1 inline-block text-indigo-700 hover:underline dark:text-indigo-300"
+                      >
+                        Open ProofRail Program Ops ↗
+                      </a>
+                    )}
+                  </div>
+                )}
                 {campaign.route.failure && (
                   <p className="mt-2 text-xs text-red-600 dark:text-red-400">{campaign.route.failure}</p>
                 )}
@@ -229,13 +263,21 @@ export default function PayoutCampaignDetailPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {campaign.recipients.map((r) => {
-                    const t = transfers.find((x) => x.wallet === r.wallet);
+                  {campaign.recipients.map((r, i) => {
+                    const t = transfers[i]?.wallet === r.wallet ? transfers[i] : transfers.find((x) => x.wallet === r.wallet);
+                    const subjects = campaign.route?.subjects || [];
+                    const subject = subjects[i]?.wallet === r.wallet ? subjects[i] : subjects.find((s) => s.wallet === r.wallet);
+                    const txUrl = explorerTxUrl(campaign.asset, t?.signature);
                     return (
-                      <tr key={r.wallet} className="border-b border-border-secondary last:border-0">
+                      <tr key={`${r.wallet}-${i}`} className="border-b border-border-secondary last:border-0">
                         <td className="px-4 py-2">
                           <span className="font-mono text-xs text-text-primary">{r.wallet.slice(0, 8)}…{r.wallet.slice(-4)}</span>
                           {r.note && <span className="ml-2 text-xs text-text-tertiary">{r.note}</span>}
+                          {subject && (
+                            <span className="mt-0.5 block font-mono text-[10px] text-text-tertiary">
+                              subject: {subject.subjectId}
+                            </span>
+                          )}
                         </td>
                         <td className="px-4 py-2 text-text-primary">{r.amount} {campaign.asset}</td>
                         <td className={`px-4 py-2 text-xs font-medium ${TRANSFER_STYLE[t?.status || "pending"]}`}>
@@ -243,7 +285,18 @@ export default function PayoutCampaignDetailPage() {
                         </td>
                         <td className="px-4 py-2">
                           {t?.signature ? (
-                            <span className="font-mono text-xs text-text-tertiary">{t.signature.slice(0, 16)}…</span>
+                            txUrl ? (
+                              <a
+                                href={txUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="font-mono text-xs text-indigo-700 hover:underline dark:text-indigo-300"
+                              >
+                                {t.signature.slice(0, 16)}…
+                              </a>
+                            ) : (
+                              <span className="font-mono text-xs text-text-tertiary">{t.signature.slice(0, 16)}…</span>
+                            )
                           ) : (
                             <span className="text-xs text-text-muted">—</span>
                           )}

@@ -3,6 +3,8 @@
  * Firebase ID token when the user is signed in.
  */
 
+import { isValidRecipientWallet } from "./payoutCampaigns";
+
 async function request(currentUser, path, { method = "GET", body } = {}) {
   const token = currentUser ? await currentUser.getIdToken() : null;
   const res = await fetch(path, {
@@ -43,9 +45,10 @@ export const reconcilePayoutRoute = (user, id) =>
 
 /**
  * Parse a recipients textarea: one entry per line as `wallet, amount`
- * (optional third field becomes the note).
+ * (optional third field becomes the note). Wallet validity follows the
+ * campaign asset — Cardano bech32 for ADA, the base58 heuristic otherwise.
  */
-export function parseRecipients(text) {
+export function parseRecipients(text, asset = "USDC") {
   const errors = [];
   const recipients = [];
   String(text || "")
@@ -55,7 +58,7 @@ export function parseRecipients(text) {
     .forEach((line, i) => {
       const [wallet, amount, ...rest] = line.split(",").map((s) => s.trim());
       const n = Number(amount);
-      if (!wallet || wallet.length < 32 || wallet.length > 64) {
+      if (!isValidRecipientWallet(wallet, asset)) {
         errors.push(`line ${i + 1}: invalid wallet`);
         return;
       }

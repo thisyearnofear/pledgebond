@@ -28,7 +28,7 @@ export default function NewPayoutCampaignPage() {
     }
   }, [currentUser, router]);
 
-  const parsed = parseRecipients(recipientsText);
+  const parsed = parseRecipients(recipientsText, asset);
   const total = parsed.recipients.reduce((s, r) => s + r.amount, 0);
 
   async function handleSubmit(e) {
@@ -94,7 +94,13 @@ export default function NewPayoutCampaignPage() {
               >
                 <option value="USDC">USDC</option>
                 <option value="SOL">SOL</option>
+                <option value="ADA">ADA (Cardano · ProofRail)</option>
               </select>
+              {asset === "ADA" && (
+                <p className="mt-1 text-xs text-text-tertiary">
+                  Routed via ProofRail escrow vaults on Cardano — 1% settlement fee enforced on-chain, 0% on refund.
+                </p>
+              )}
             </div>
 
             <div>
@@ -106,7 +112,11 @@ export default function NewPayoutCampaignPage() {
                 onChange={(e) => setRecipientsText(e.target.value)}
                 required
                 rows={6}
-                placeholder={"7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU, 250, 1st place\n9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM, 150, 2nd place"}
+                placeholder={
+                  asset === "ADA"
+                    ? "addr_test1qz8ugngjat33x2j6ymquuwcp0h22h47cv2kc8twpmdghsvj444uhrqpwpjjq8rjj8ahcmndn6g9k2yfz9vwcflepyv5q3fkkxu, 100, Milestone 1"
+                    : "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU, 250, 1st place\n9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM, 150, 2nd place"
+                }
                 className="mt-1 w-full rounded-lg border border-border-primary bg-surface-primary px-3 py-2 font-mono text-xs text-text-primary"
               />
               {parsed.recipients.length > 0 && (

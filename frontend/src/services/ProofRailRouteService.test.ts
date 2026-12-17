@@ -15,7 +15,9 @@ import {
   type ProofRailStoredRoute,
 } from "./ProofRailRouteService";
 // @ts-expect-error plain JS module
-import { routeProviderForAsset, validateCampaignInput } from "../lib/payoutCampaigns";
+import { isValidRecipientWallet, routeProviderForAsset, validateCampaignInput } from "../lib/payoutCampaigns";
+// @ts-expect-error plain JS module
+import { parseRecipients } from "../lib/payoutCampaignApi";
 
 const SCRIPT = "addr_test1wryxpyy339aar3mkackl0klhva72j2tln4e85vqqeavk4agd2cc45";
 const ATTESTOR_ADDR = "addr_test1vz8ugngjat33x2j6ymquuwcp0h22h47cv2kc8twpmdghsvsphgezu";
@@ -148,6 +150,39 @@ describe("payoutCampaigns ADA validation", () => {
       recipients: [{ wallet: "short", amount: 1 }],
     });
     expect(bad.ok).toBe(false);
+  });
+});
+
+describe("isValidRecipientWallet / parseRecipients(asset)", () => {
+  it("accepts Cardano enterprise (58c) and base (103c) bech32 for ADA", () => {
+    expect(isValidRecipientWallet(ADA_ADDR, "ADA")).toBe(true);
+    expect(isValidRecipientWallet(ADA_ADDR_2, "ADA")).toBe(true);
+    expect(isValidRecipientWallet("addr1" + "a".repeat(90), "ADA")).toBe(true); // mainnet
+  });
+
+  it("rejects non-Cardano wallets for ADA, keeps heuristic otherwise", () => {
+    expect(isValidRecipientWallet("So1anaWallet0123456789abcdef0123456789", "ADA")).toBe(false);
+    expect(isValidRecipientWallet("addr_test1 notanaddress", "ADA")).toBe(false);
+    expect(isValidRecipientWallet("w".repeat(44), "USDC")).toBe(true);
+    expect(isValidRecipientWallet("w".repeat(44), "ADA")).toBe(false);
+    expect(isValidRecipientWallet("short", "SOL")).toBe(false);
+  });
+
+  it("parseRecipients validates wallets per asset", () => {
+    const lines = `${ADA_ADDR}, 100, Milestone 1\n${ADA_ADDR_2}, 50`;
+    const ada = parseRecipients(lines, "ADA");
+    expect(ada.errors).toEqual([]);
+    expect(ada.recipients).toHaveLength(2);
+    expect(ada.recipients[0]).toMatchObject({ wallet: ADA_ADDR, amount: 100, note: "Milestone 1" });
+    // same text is invalid under the default USDC heuristic (58c < 64? no —
+    // ADA_ADDR is 103 chars > 64, so it must fail under USDC)
+    const usdc = parseRecipients(lines);
+    expect(usdc.recipients).toHaveLength(0);
+    expect(usdc.errors).toHaveLength(2);
+    // Solana-style lines still parse for USDC but not for ADA
+    const sol = parseRecipients(`${"w".repeat(44)}, 1`, "USDC");
+    expect(sol.recipients).toHaveLength(1);
+    expect(parseRecipients(`${"w".repeat(44)}, 1`, "ADA").errors).toHaveLength(1);
   });
 });
 

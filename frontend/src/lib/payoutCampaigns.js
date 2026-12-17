@@ -74,6 +74,19 @@ export function routeProviderForAsset(asset) {
 }
 
 /**
+ * Single wallet validator shared by the client (recipient textarea parsing)
+ * and the server (campaign input validation). ADA requires a Cardano
+ * bech32 address; other assets keep the base58 length heuristic.
+ * @param {string} wallet
+ * @param {string} [asset]
+ */
+export function isValidRecipientWallet(wallet, asset) {
+  const w = typeof wallet === "string" ? wallet.trim() : "";
+  if (asset === "ADA") return CARDANO_ADDRESS_RE.test(w);
+  return w.length >= 32 && w.length <= 64;
+}
+
+/**
  * @param {string} from
  * @param {string} to
  */
@@ -141,12 +154,8 @@ export function validateCampaignInput(body) {
       return { ok: false, error: `recipients[${i}] must be an object` };
     }
     const wallet = typeof r.wallet === "string" ? r.wallet.trim() : "";
-    if (asset === "ADA") {
-      if (!CARDANO_ADDRESS_RE.test(wallet)) {
-        return { ok: false, error: `recipients[${i}].wallet is not a valid Cardano address` };
-      }
-    } else if (wallet.length < 32 || wallet.length > 64) {
-      return { ok: false, error: `recipients[${i}].wallet is not a valid address` };
+    if (!isValidRecipientWallet(wallet, asset)) {
+      return { ok: false, error: `recipients[${i}].wallet is not a valid ${asset === "ADA" ? "Cardano " : ""}address` };
     }
     const amount = Number(r.amount);
     if (!Number.isFinite(amount) || amount <= 0) {
